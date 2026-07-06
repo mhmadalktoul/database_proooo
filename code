@@ -1,0 +1,75 @@
+USE hospital;
+
+-- بيانات تجريبية لجدول Departments
+INSERT INTO Departments (Department_ID, Name, Location) VALUES
+(1, 'Cardiology', 'Amman'),
+(2, 'Neurology', 'Irbid'),
+(3, 'Oncology', 'Zarqa');
+
+-- بيانات تجريبية لجدول Patients
+INSERT INTO Patients (Patient_ID, First_Name, Last_Name, Gender, Date_of_Birth, Address) VALUES
+(1, 'Ahmed', 'Ali', 'M', '1985-06-15', 'Amman Street 5'),
+(2, 'Sara', 'Saleh', 'F', '1990-12-01', 'Irbid Avenue 10'),
+(3, 'Khaled', 'Hassan', 'M', '1978-03-22', 'Zarqa Road 12');
+
+-- بيانات تجريبية لجدول Doctors
+INSERT INTO Doctors (Doctor_ID, First_Name, Last_Name, Specialization, Years_of_Experience, Department_ID) VALUES
+(1, 'John', 'Doe', 'Cardiologist', 10, 1),
+(2, 'Jane', 'Smith', 'Neurologist', 8, 2),
+(3, 'Mohammad', 'Khalil', 'Oncologist', 12, 3);
+
+-- بيانات تجريبية لجدول Rooms
+INSERT INTO Rooms (Room_ID, Room_Type, Room_Capacity, Status, Department_ID) VALUES
+(101, 'ICU', 2, 'Available', 1),
+(102, 'General', 4, 'Occupied', 1),
+(201, 'ICU', 1, 'Available', 2),
+(202, 'General', 4, 'Occupied', 2),
+(301, 'Chemotherapy', 2, 'Available', 3);
+
+-- بيانات تجريبية لجدول Staff
+INSERT INTO Staff (Staff_ID, Role, Salary, Department_ID) VALUES
+(1, 'Receptionist', 1200.00, 1),
+(2, 'Nurse', 1500.00, 1),
+(3, 'Technician', 1400.00, 2),
+(4, 'Nurse', 1500.00, 3);
+
+-- بيانات تجريبية لجدول Patient_Contacts
+INSERT INTO Patient_Contacts (Contact_Info, Patient_ID) VALUES
+('0781234567', 1),
+('ahmed@example.com', 1),
+('0797654321', 2),
+('sara@example.com', 2),
+('0778889900', 3);
+
+-- بيانات تجريبية لجدول Department_Contacts
+INSERT INTO Department_Contacts (Contact_Info, Department_ID) VALUES
+('06-5551234', 1),
+('05-6664321', 2),
+('05-7778889', 3);
+
+-- بيانات تجريبية لجدول Doctor_Contacts
+INSERT INTO Doctor_Contacts (Contact_Info, Doctor_ID) VALUES
+('0770001112', 1),
+('0770003334', 2),
+('0791112223', 3);
+
+-- بيانات تجريبية لجدول Bills
+INSERT INTO Bills (Bill_ID, Date_of_Issue, Amount, Payment_Method, Status, Patient_ID) VALUES
+(1, '2025-05-01', 500.00, 'Cash', 'Paid', 1),
+(2, '2025-04-15', 300.00, 'Credit', 'Unpaid', 2),
+(3, '2025-05-05', 750.00, 'Cash', 'Paid', 3);
+
+-- بيانات تجريبية لجدول Medical_Records
+INSERT INTO Medical_Records (Record_ID, Diagnosis, Prescriptions, Date_of_Record, Doctor_ID, Patient_ID) VALUES
+(1, 'Hypertension', 'Medication A', '2025-05-02', 1, 1),
+(2, 'Migraine', 'Medication B', '2025-04-16', 2, 2),
+(3, 'Breast Cancer', 'Chemo Protocol X', '2025-05-06', 3, 3);
+
+-- بيانات تجريبية لجدول Treats
+INSERT INTO Treats (Treat_ID, Treat_Date, Doctor_ID, Patient_ID) VALUES
+(1, '2025-05-10', 1, 1),
+(2, '2025-05-10', 2, 1),
+(3, '2025-05-10', 1, 2),
+(4, '2025-05-11', 2, 2),
+(5, '2025-05-10', 1, 3),
+(6, '2025-05-10', 3, 3);
